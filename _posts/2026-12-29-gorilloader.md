@@ -1,5 +1,5 @@
 ---
-title: Gorilloader
+title: "Gorilloader: building a red team tool from scratch"
 description: A custom loader generator for Windows, with indirect syscalls, polymorphic LLVM obfuscation, and a web interface. Built for red team operations.
 image: /assets/img/card/gorilloader.png
 ---
