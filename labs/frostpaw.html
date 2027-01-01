@@ -1,0 +1,34 @@
+---
+layout: default
+title: Frostpaw
+description: A small Active Directory network to hack in your browser. Roast a ticket, crack it, own the domain.
+permalink: /labs/frostpaw/
+lab: 1
+snep: true
+says: "let me in"
+---
+<div class="box">
+  <h1>Frostpaw</h1>
+  <p class="lead">A small Active Directory network to hack, right in this page. It is all fake and runs in your browser, but the Kerberos tickets are real enough for your own hashcat.</p>
+  <ol class="steps">
+    <li data-step="scan">Map the network</li>
+    <li data-step="share">Find something left open</li>
+    <li data-step="foothold">Get a first account</li>
+    <li data-step="roast">Roast a ticket</li>
+    <li data-step="crack">Crack it</li>
+    <li data-step="user">Read user.txt</li>
+    <li data-step="domain">Own the domain</li>
+    <li data-step="root">Read root.txt</li>
+  </ol>
+  <div class="terminal">
+    <div id="screen" role="log" aria-label="Terminal output" tabindex="0"></div>
+    <form id="prompt">
+      <label id="where" for="command">snep$</label>
+      <input id="command" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send">
+    </form>
+  </div>
+  <p class="keys"><button type="button" data-run="help">help</button><button type="button" data-run="hint">hint</button><button type="button" data-run="report">report</button></p>
+  <noscript><p>This one needs JavaScript.</p></noscript>
+  <p class="aside"><a href="{{ '/labs/' | relative_url }}">All labs</a>. Prefer your own tools? Take the <a href="{{ '/assets/labs/frostpaw/snowyou.txt' | relative_url }}" download>wordlist</a>. Your progress stays in this browser.</p>
+</div>
+<script type="module" src="{{ '/assets/labs/frostpaw/box.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

@@ -1,0 +1,28 @@
+---
+layout: default
+title: Admin
+permalink: /admin/
+snep: true
+trap: true
+says: "who tf are you wlh"
+---
+<div class="page">
+<h1>Admin panel</h1>
+<p>Logged out. One user known: <code>snep</code>.</p>
+<p class="keys"><button id="login" type="button">Guess the password</button></p>
+<p id="answer" role="status"></p>
+<script>
+  const answers = [
+    "Tried admin. Wrong.",
+    "Tried admin123. Wrong, but closer to what your bank uses.",
+    "Tried hunter2. It shows as ******* here.",
+    "Tried ' OR 1=1 --. There is no database, it's a static site.",
+    "Tried Summer2026!. Wrong, but it works on the VPN of half the world.",
+    "Tried mrrp. Correct! Welcome, snep. There is nothing to administrate. Try /backup/ instead.",
+  ];
+  let tries = 0;
+  document.getElementById("login").addEventListener("click", () => {
+    document.getElementById("answer").textContent = answers[Math.min(tries++, answers.length - 1)];
+  });
+</script>
+</div>

@@ -1,0 +1,9 @@
+---
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Machines read the links. You read the comments: 66 72 61 67 6d 65 6e 74 20 32 2f 36 3a 20 77 68 69 73 6b 65 72 -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for page in site.html_pages %}{% unless page.trap or page.url == "/404.html" %}  <url><loc>{{ page.url | absolute_url | xml_escape }}</loc></url>
+{% endunless %}{% endfor %}{% for post in site.posts %}  <url><loc>{{ post.url | absolute_url | xml_escape }}</loc><lastmod>{{ post.date | date: "%Y-%m-%d" }}</lastmod></url>
+{% endfor %}</urlset>
+<!-- Not in the list: a teapot. -->

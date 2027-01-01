@@ -1,0 +1,27 @@
+---
+---
+#      /\_____/\
+#     /  o   o  \
+#    ( ==  ^  == )
+#     )         (
+#    (           )
+#   ( (  )   (  ) )
+#  (__(__)___(__)__)
+#
+# Hello, human. You looked here first, didn't you?
+# The good stuff is always in Disallow.
+#
+# There is a den on this site, and a key in six fragments.
+# They hide in the places you would check on any target.
+#
+# fragment 1/6: frost
+
+User-agent: *
+Disallow: /admin/
+Disallow: /backup/
+Disallow: /wp-admin/
+Disallow: /.env
+Disallow: /teapot/
+Disallow: /den/
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}

@@ -1,0 +1,21 @@
+---
+layout: default
+title: RSS
+description: Follow the blog from any feed reader, without an account or a newsletter.
+permalink: /rss/
+---
+<div class="page">
+<h1>RSS</h1>
+<p>Follow the blog without an account or a newsletter. Copy this address into a feed reader, and new articles show up there on their own.</p>
+<div class="feed-address"><code id="feed-url">{{ '/feed.xml' | absolute_url }}</code><button type="button" id="copy" hidden>Copy</button></div>
+<p>No reader yet? <a href="https://www.thunderbird.net/" target="_blank" rel="noopener">Thunderbird</a>, <a href="https://freshrss.org/" target="_blank" rel="noopener">FreshRSS</a> and <a href="https://feedly.com/" target="_blank" rel="noopener">Feedly</a> all do the job. You can also look at <a href="{{ '/feed.xml' | relative_url }}">the raw feed</a>.</p>
+</div>
+<script>
+  const copy = document.getElementById("copy"), address = document.getElementById("feed-url");
+  copy.hidden = !navigator.clipboard;
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(address.textContent); copy.textContent = "Copied"; }
+    catch { getSelection().selectAllChildren(address); copy.textContent = "Press Ctrl+C"; }
+    setTimeout(() => { copy.textContent = "Copy"; }, 2000);
+  });
+</script>

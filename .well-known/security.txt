@@ -1,0 +1,4 @@
+Contact: mailto:malicexyz@ik.me
+Expires: 2027-12-20T00:00:00Z
+Preferred-Languages: en, fr
+Canonical: https://malicexyz.github.io/.well-known/security.txt

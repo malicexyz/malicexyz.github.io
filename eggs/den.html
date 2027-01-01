@@ -1,0 +1,15 @@
+---
+layout: default
+title: Den
+permalink: /den/
+snep: true
+trap: true
+says: "password?"
+---
+<div class="page">
+<h1>The den</h1>
+<p>Something sleeps behind this door. The key is six words, in order, joined with dashes.</p>
+<form id="door"><input id="key" type="text" aria-label="Key" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="one-two-three-four-five-six"> <button type="submit">Knock</button></form>
+<p id="answer" role="status"></p>
+<script type="module" src="{{ '/assets/den.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+</div>

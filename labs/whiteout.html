@@ -1,0 +1,37 @@
+---
+layout: default
+title: Whiteout
+description: A C2 simulator to play in your browser. Get the file out before the SOC gets you.
+permalink: /labs/whiteout/
+lab: 2
+snep: true
+says: "shhh"
+---
+<div class="box">
+  <h1>Whiteout</h1>
+  <p class="lead">A red team operation against a company that watches. Sleep, jitter, pivots, and a SOC that reacts to what you do. It is a simulation: no implant, no real network.</p>
+  <div class="bar">
+    <span id="clock">09:00</span>
+    <span class="speeds"><button type="button" data-speed="0">pause</button><button type="button" data-speed="1">x1</button><button type="button" data-speed="5">x5</button><button type="button" data-speed="15">x15</button></span>
+    <span id="loot"></span>
+  </div>
+  <div class="panel"><svg id="map" viewBox="0 0 580 210" role="img" aria-label="Map of the Frostpaw network and your beacons"></svg></div>
+  <div id="beacons"></div>
+  <div class="ops">
+    <div class="terminal">
+      <div id="screen" role="log" aria-label="Beacon console" tabindex="0"></div>
+      <form id="prompt">
+        <label id="where" for="command">ws01&gt;</label>
+        <input id="command" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send">
+      </form>
+    </div>
+    <section class="panel soc">
+      <h2>What the SOC sees</h2>
+      <ol id="feed" reversed></ol>
+    </section>
+  </div>
+  <p class="keys"><button type="button" data-run="help">help</button><button type="button" data-run="hint">hint</button><button type="button" data-run="report">report</button></p>
+  <noscript><p>This one needs JavaScript.</p></noscript>
+  <p class="aside"><a href="{{ '/labs/' | relative_url }}">All labs</a>. The bar above each machine is how suspicious it looks. An analyst opens a case at 70%, and at 100% the machine is cut off. New here? Start with <a href="{{ '/labs/frostpaw/' | relative_url }}">Frostpaw</a>.</p>
+</div>
+<script type="module" src="{{ '/assets/labs/whiteout/c2.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

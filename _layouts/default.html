@@ -1,0 +1,64 @@
+{%- assign home = false -%}{%- if page.url == "/" -%}{%- assign home = true -%}{%- endif -%}
+{%- assign snep = page.snep | default: home -%}
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<!-- Reading the source? Good habit. sentzrag 3/6: bhapr -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  {% if page.trap %}<meta name="robots" content="noindex">
+  {% endif %}<link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ page.image | default: '/assets/img/card/home.png' | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+  <script>
+    try {
+      const sky = localStorage.getItem("sky");
+      if (sky === "day" || sky === "night") document.documentElement.dataset.sky = sky;
+    } catch {}
+  </script>
+  <script src="{{ '/assets/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</head>
+<body>
+<header class="scene{% unless snep %} short{% endunless %}">
+  <div class="layer far"></div><div class="layer far-snow"></div>
+  <div class="layer near"></div><div class="layer near-snow"></div>
+  <div class="twinkles" aria-hidden="true"><i class="white"></i><i class="pink"></i><i class="yellow"></i><i class="white"></i><i class="pink"></i><i class="white"></i><i class="yellow"></i><i class="white"></i><i class="pink"></i><i class="white"></i></div>
+  <div class="snowfall"></div>
+  <div class="stage">
+    {% if home %}<h1 class="name">{{ site.title }}</h1>{% else %}<a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>{% endif %}
+    <div class="snep">
+      <div class="body" aria-hidden="true">
+        <div class="tail"></div>
+        {% if snep %}<div class="head">
+          <img src="{{ '/assets/img/snep.png' | relative_url }}" width="252" height="132" alt="">
+          <span class="eye left"></span><span class="eye right"></span>
+          <span class="lid left"></span><span class="lid right"></span>
+          <span class="snot"></span>
+        </div>{% endif %}
+      </div>
+      {% if snep %}<button class="boop" type="button" aria-label="Boop the snow leopard"></button>
+      <p class="bubble" role="status">{{ page.says }}</p>{% endif %}
+    </div>
+  </div>
+  <div class="bank"></div><div class="bank-edge"></div>
+  {% if snep %}<div class="stage front" aria-hidden="true"><img class="paws" src="{{ '/assets/img/snep-paws.png' | relative_url }}" width="252" height="42" alt=""><span class="tongue"></span></div>{% endif %}
+  <button class="sky-toggle" type="button" aria-label="Switch between day and night"></button>
+</header>
+<main>
+{{ content }}
+</main>
+<footer>Segmentation fault (core dumped)</footer>
+</body>
+</html>

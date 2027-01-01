@@ -1,0 +1,22 @@
+---
+layout: default
+title: DJ Budi
+description: You found the booth.
+permalink: /budi/
+trap: true
+---
+<div class="page dj">
+<h1>DJ Budi</h1>
+<p>You found the booth. Press play, then mess with his mix.</p>
+<canvas id="booth" width="224" height="126" role="img" aria-label="Budi, a pixel art baby orangutan wearing green headphones, behind two turntables, his bottle next to him. A row of snow leopards is watching." data-budi="{{ '/assets/img/budi.png' | relative_url }}" data-snep="{{ '/assets/img/snep.png' | relative_url }}"></canvas>
+<div class="mix">
+  <button id="play" type="button">Play</button>
+  <button id="scratch" type="button" disabled>Scratch</button>
+  <span role="group" aria-label="Tracks"><button type="button" data-track="drums" aria-pressed="true">Drums</button> <button type="button" data-track="bass" aria-pressed="true">Bass</button> <button type="button" data-track="chords" aria-pressed="true">Chords</button> <button type="button" data-track="marimba" aria-pressed="true">Marimba</button></span>
+</div>
+<h2>Real orangutans don't need a DJ booth</h2>
+<p>They need a forest. The Borneo Orangutan Survival Foundation rescues them, raises the orphans and protects what's left of their home. You can adopt one and help pay for it.</p>
+<p><a class="adopt" href="https://www.orangutan.or.id/adopt" target="_blank" rel="noopener">Adopt an orangutan</a></p>
+</div>
+<script src="{{ '/assets/budi.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/booth.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
